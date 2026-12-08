@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dental Smart Finder</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+    <style>
+        .home-hero {
+            min-height: 570px;
+            padding: 75px 8%;
+            background: linear-gradient(90deg, rgba(9, 29, 47, .95), rgba(9, 29, 47, .55)),
+            url("https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1800&q=85");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+        }
+
+        .home-hero-content {
+            max-width: 650px;
+        }
+
+        .home-hero h1 {
+            color: white;
+            font-size: clamp(36px, 5vw, 55px);
+            line-height: 1.2;
+            margin: 18px 0;
+        }
+
+        .home-hero p {
+            color: #E1EAED;
+            font-size: 17px;
+            margin-bottom: 28px;
+        }
+
+        .home-hero .hero-tag {
+            color: #55E1D5;
+        }
+
+        .home-services {
+            padding: 75px 7%;
+            background: #F4F8F8;
+        }
+
+        .home-service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .home-service-card {
+            background: white;
+            padding: 30px 23px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 5px 18px rgba(16, 36, 58, .07);
+            transition: .3s;
+        }
+
+        .home-service-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .home-service-card .icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .home-service-card h3 {
+            margin-bottom: 10px;
+            color: #10243A;
+        }
+
+        .home-service-card p {
+            color: #68777D;
+            font-size: 14px;
+        }
+
+        .home-products {
+            padding: 75px 7%;
+            background: white;
+        }
+
+        .home-product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .home-product-card {
+            background: #F4F8F8;
+            border-radius: 14px;
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 23px;
+            transition: .3s;
+        }
+
+        .home-product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .home-product-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: contain;
+            background: white;
+            padding: 12px;
+        }
+
+        .home-product-card h3 {
+            color: #10243A;
+            margin: 15px 10px 5px;
+        }
+
+        .home-product-card .price {
+            color: #16B8AD;
+            font-weight: bold;
+            margin: 8px 0 15px;
+        }
+
+        .home-about {
+            padding: 75px 8%;
+            background: #EAF4F3;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .home-about img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .home-about h2 {
+            font-size: 32px;
+            margin: 12px 0 18px;
+        }
+
+        .home-about p {
+            color: #68777D;
+            margin-bottom: 15px;
+        }
+
+        .home-cta {
+            padding: 65px 7%;
+            text-align: center;
+            background: #10243A;
+            color: white;
+        }
+
+        .home-cta h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .home-cta p {
+            color: #D6E5E8;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 700px) {
+            .home-about {
+                grid-template-columns: 1fr;
+            }
+
+            .home-about img {
+                height: 240px;
+            }
+
+            .home-hero {
+                min-height: 480px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <a href="index.html" class="brand">Dental Smart Finder</a>
+
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="register.html">Register</a>
+            <a href="buy.html">Buy Products</a>
+            <a href="rent.html">Rent Equipment</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="home-hero">
+            <div class="home-hero-content">
+
+                <span class="hero-tag">YOUR DENTAL STUDENT MARKETPLACE</span>
+
+                <h1>Everything You Need for Your Dental Journey</h1>
+
+                <p>
+                    Discover affordable dental equipment, rent the tools
+                    you need, and connect with other dental students.
+                    Everything in one smart platform.
+                </p>
+
+                <a href="buy.html" class="btn primary-btn">Explore Products</a>
+                <a href="register.html" class="btn secondary-btn">Join Our Community</a>
+
+            </div>
+        </section>
+
+
+        <section class="home-services">
+
+            <div class="section-heading">
+                <span>OUR SERVICES</span>
+                <h2>What We Offer</h2>
+                <p>Smart and affordable solutions for dental students.</p>
+            </div>
+
+            <div class="home-service-grid">
+
+                <div class="home-service-card">
+                    <div class="icon">🛒</div>
+                    <h3>Group Purchasing</h3>
+                    <p>Purchase dental supplies together with other students and save money.</p>
+                </div>
+
+                <div class="home-service-card">
+                    <div class="icon">🔧</div>
+                    <h3>Equipment Rental</h3>
+                    <p>Rent dental equipment for the exact period you need.</p>
+                </div>
+
+                <div class="home-service-card">
+                    <div class="icon">♻️</div>
+                    <h3>Second-Hand Market</h3>
+                    <p>Find affordable second-hand dental tools from other students.</p>
+                </div>
+
+                <div class="home-service-card">
+                    <div class="icon">🤝</div>
+                    <h3>Peer Trading</h3>
+                    <p>Exchange equipment and share useful resources with students.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="home-products">
+
+            <div class="section-heading">
+                <span>OUR COLLECTION</span>
+                <h2>Popular Dental Products</h2>
+                <p>Explore some of the essential tools for dental students.</p>
+            </div>
+
+            <div class="home-product-grid">
+
+                <div class="home-product-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=700&q=80"
+                        alt="Dental equipment">
+                    <h3>Diagnostic Kit</h3>
+                    <p class="price">450 EGP</p>
+                    <a href="buy.html" class="small-btn">View Product</a>
+                </div>
+
+                <div class="home-product-card">
+                    <img
+                        src="https://www.qudent.co.uk/cdn/shop/files/Woodpecker_LED-E_Curing_Light_1.webp?v=1747036592"
+                        alt="LED Curing Unit">
+                    <h3>LED Curing Unit</h3>
+                    <p class="price">1,200 EGP</p>
+                    <a href="buy.html" class="small-btn">View Product</a>
+                </div>
+
+                <div class="home-product-card">
+                    <img
+                        src="https://azdentall.com/cdn/shop/files/2_47181790-6c31-401f-ba24-50a43f13ba54.jpg?v=1711013413"
+                        alt="Composite Kit">
+                    <h3>Composite Kit</h3>
+                    <p class="price">750 EGP</p>
+                    <a href="buy.html" class="small-btn">View Product</a>
+                </div>
+
+            </div>
+
+            <div class="center-button">
+                <a href="buy.html" class="btn primary-btn">Explore All Products</a>
+            </div>
+
+        </section>
+
+
+        <section class="home-about">
+
+            <div>
+                <img
+                    src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1000&q=85"
+                    alt="Dental clinic">
+
+            </div>
+
+            <div>
+                <span>ABOUT DENTAL SMART FINDER</span>
+
+                <h2>Making Dental Education More Accessible</h2>
+
+                <p>
+                    Dental Smart Finder is a platform designed to connect
+                    dental students, student societies, and suppliers.
+                </p>
+
+                <p>
+                    Our mission is to make dental equipment more affordable
+                    through purchasing, renting, trading, and sharing.
+                </p>
+
+                <a href="register.html" class="btn primary-btn">Join Us Today</a>
+            </div>
+
+        </section>
+
+
+        <section class="home-cta">
+
+            <h2>Ready to Make Your Dental Journey Easier?</h2>
+
+            <p>
+                Join Dental Smart Finder and discover a smarter way
+                to access your dental equipment.
+            </p>
+
+            <a href="register.html" class="btn cta-btn">Create Your Account</a>
+
+        </section>
+
+    </main>
+
+
+    <footer class="main-footer">
+        <h3>Dental Smart Finder</h3>
+        <p>Connecting Dental Students, One Tool at a Time.</p>
+        <p>Galala University</p>
+        <p class="copyright">
+            © 2026 Dental Smart Finder. All Rights Reserved.
+        </p>
+    </footer>
+
+</body>
+</html>

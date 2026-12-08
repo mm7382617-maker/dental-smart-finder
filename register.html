@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | Dental Smart Finder</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+    <style>
+        .register-page {
+            min-height: 80vh;
+            padding: 65px 20px;
+            background: linear-gradient(135deg, #EAF4F3, #F4F8F8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(16, 36, 58, 0.10);
+        }
+
+        .register-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .register-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #EAF4F3;
+            border-radius: 50%;
+            font-size: 30px;
+        }
+
+        .register-heading h2 {
+            color: #10243A;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .register-heading p {
+            color: #718087;
+            font-size: 14px;
+        }
+
+        .register-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            color: #10243A;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #DCE5E5;
+            border-radius: 8px;
+            background: #FAFCFC;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #16B8AD;
+            box-shadow: 0 0 0 3px rgba(22, 184, 173, .10);
+        }
+
+        .register-submit {
+            grid-column: 1 / -1;
+            width: 100%;
+            padding: 15px;
+            background: #16B8AD;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .register-submit:hover {
+            background: #129C93;
+        }
+
+        .register-note {
+            grid-column: 1 / -1;
+            color: #829096;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        @media (max-width: 550px) {
+            .register-card {
+                padding: 25px 18px;
+            }
+
+            .register-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width,
+            .register-submit,
+            .register-note {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <a href="index.html" class="brand">Dental Smart Finder</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="register.html" class="active">Register</a>
+            <a href="buy.html">Buy Products</a>
+            <a href="rent.html">Rent Equipment</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="register-page">
+
+            <div class="register-card">
+
+                <div class="register-heading">
+                    <div class="register-icon">🎓</div>
+                    <h2>Join Our Community</h2>
+                    <p>Create your student account at Dental Smart Finder.</p>
+                </div>
+
+                <form id="registerForm" class="register-form">
+
+                    <div class="form-group">
+                        <label for="studentId">Student ID</label>
+                        <input type="text" id="studentId"
+                               placeholder="Enter your ID" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName"
+                               placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="email">University Email</label>
+                        <input type="email" id="email"
+                               placeholder="example@university.edu" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone"
+                               placeholder="01XXXXXXXXX"
+                               pattern="[0-9]{11}"
+                               maxlength="11" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year">Academic Year</label>
+                        <select id="year" required>
+                            <option value="">Select Year</option>
+                            <option>First Year</option>
+                            <option>Second Year</option>
+                            <option>Third Year</option>
+                            <option>Fourth Year</option>
+                            <option>Fifth Year</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="department">Department</label>
+                        <select id="department" required>
+                            <option value="">Select Department</option>
+                            <option>General Dentistry</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="register-submit">
+                        Create Student Account
+                    </button>
+
+                    <p class="register-note">
+                        By registering, you agree to use the platform responsibly.
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <h3>Dental Smart Finder</h3>
+        <p>Connecting Dental Students, One Tool at a Time.</p>
+        <p>Galala University</p>
+        <p class="copyright">© 2026 Dental Smart Finder. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

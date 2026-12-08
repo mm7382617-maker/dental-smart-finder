@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dental Products - Dental Smart Finder</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+    <style>
+        .buy-section {
+            padding: 65px 7%;
+            background: #F4F8F8;
+            text-align: center;
+        }
+
+        .buy-section > h2 {
+            color: #10243A;
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .buy-section > p {
+            color: #68777D;
+            margin-bottom: 40px;
+        }
+
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            padding: 0 0 22px;
+            box-shadow: 0 5px 20px rgba(16, 36, 58, 0.08);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(16, 36, 58, 0.13);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 210px;
+            object-fit: contain;
+            padding: 15px;
+            background: #FFFFFF;
+        }
+
+        .product-card h3 {
+            color: #10243A;
+            font-size: 18px;
+            margin: 12px 10px 5px;
+        }
+
+        .product-card .price {
+            color: #16B8AD;
+            font-size: 19px;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        .product-card label {
+            display: block;
+            color: #68777D;
+            font-size: 14px;
+            margin: 12px 0 6px;
+        }
+
+        .product-card input {
+            width: 75px;
+            padding: 8px;
+            border: 1px solid #D5E0E0;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .product-card button {
+            display: block;
+            width: 85%;
+            margin: 15px auto 0;
+            padding: 12px;
+            background: #16B8AD;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .product-card button:hover {
+            background: #129C93;
+        }
+
+        .cart-box {
+            max-width: 850px;
+            margin: 55px auto 0;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(16, 36, 58, 0.08);
+            text-align: left;
+        }
+
+        .cart-box h2 {
+            color: #10243A;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 0;
+            border-bottom: 1px solid #E8EEEE;
+        }
+
+        .cart-item p {
+            color: #42545C;
+            margin: 0;
+        }
+
+        .cart-item .remove-btn {
+            width: auto;
+            margin: 0;
+            padding: 7px 12px;
+            background: #E75B5B;
+        }
+
+        .cart-item .remove-btn:hover {
+            background: #C94040;
+        }
+
+        .cart-box h3 {
+            color: #16B8AD;
+            text-align: right;
+            margin-top: 25px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            background: #10243A;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .checkout-btn:hover {
+            background: #16B8AD;
+        }
+
+        @media (max-width: 600px) {
+            .buy-section {
+                padding: 45px 5%;
+            }
+
+            .cart-box {
+                padding: 20px;
+            }
+
+            .cart-item {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <a href="index.html" class="brand">Dental Smart Finder</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="register.html">Register</a>
+            <a href="buy.html" class="active">Buy Products</a>
+            <a href="rent.html">Rent Equipment</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="buy-section">
+
+            <h2>Explore Dental Products</h2>
+            <p>Find the dental equipment you need at affordable prices.</p>
+
+            <div class="products-container">
+
+                <div class="product-card">
+                    <img class="product-image"
+                         src="https://i.ebayimg.com/images/g/nI0AAOSwFT5lGmge/s-l1600.jpg"
+                         alt="Dental Diagnostic Kit">
+                    <h3>Diagnostic Kit</h3>
+                    <p class="price">450 EGP</p>
+                    <label>Quantity</label>
+                    <input type="number" min="1" value="1" class="quantity">
+                    <button onclick="addToCart('Diagnostic Kit', 450, this)">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img class="product-image"
+                         src="https://www.qudent.co.uk/cdn/shop/files/Woodpecker_LED-E_Curing_Light_1.webp?v=1747036592"
+                         alt="LED Curing Unit">
+                    <h3>LED Curing Unit</h3>
+                    <p class="price">1,200 EGP</p>
+                    <label>Quantity</label>
+                    <input type="number" min="1" value="1" class="quantity">
+                    <button onclick="addToCart('LED Curing Unit', 1200, this)">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img class="product-image"
+                         src="https://udscanada.com/cdn/shop/products/asa-dental-5050-plus-1_1800x1800.png?v=1659472478"
+                         alt="Dental Articulator">
+                    <h3>Dental Articulator</h3>
+                    <p class="price">650 EGP</p>
+                    <label>Quantity</label>
+                    <input type="number" min="1" value="1" class="quantity">
+                    <button onclick="addToCart('Dental Articulator', 650, this)">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img class="product-image"
+                         src="https://azdentall.com/cdn/shop/files/2_47181790-6c31-401f-ba24-50a43f13ba54.jpg?v=1711013413"
+                         alt="Dental Composite Kit">
+                    <h3>Composite Kit</h3>
+                    <p class="price">750 EGP</p>
+                    <label>Quantity</label>
+                    <input type="number" min="1" value="1" class="quantity">
+                    <button onclick="addToCart('Composite Kit', 750, this)">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img class="product-image"
+                         src="https://medimentinstruments.com/cdn/shop/files/S-670-4.jpg?v=1745832003&width=1445"
+                         alt="Dental Mouth Mirror Set">
+                    <h3>Mouth Mirror Set</h3>
+                    <p class="price">250 EGP</p>
+                    <label>Quantity</label>
+                    <input type="number" min="1" value="1" class="quantity">
+                    <button onclick="addToCart('Mouth Mirror Set', 250, this)">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img class="product-image"
+                         src="https://image.made-in-china.com/2f0j00rkdcpCuqfZoP/Colorful-Dental-Plastic-Autoclave-Silicone-Impression-Material-Putty-Impression-Tray.webp"
+                         alt="Dental Impression Trays">
+                    <h3>Impression Tray</h3>
+                    <p class="price">350 EGP</p>
+                    <label>Quantity</label>
+                    <input type="number" min="1" value="1" class="quantity">
+                    <button onclick="addToCart('Impression Tray', 350, this)">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img class="product-image"
+                         src="https://www.dentganga.com/storage/images/product/main_image/1%281%291656327540.jpg"
+                         alt="Periodontal Probe">
+                    <h3>Periodontal Probe</h3>
+                    <p class="price">180 EGP</p>
+                    <label>Quantity</label>
+                    <input type="number" min="1" value="1" class="quantity">
+                    <button onclick="addToCart('Periodontal Probe', 180, this)">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img class="product-image"
+                         src="https://merchant-cdn.storedum.com/154_%283%29.png"
+                         alt="Dental Rubber Dam Kit">
+                    <h3>Rubber Dam Kit</h3>
+                    <p class="price">550 EGP</p>
+                    <label>Quantity</label>
+                    <input type="number" min="1" value="1" class="quantity">
+                    <button onclick="addToCart('Rubber Dam Kit', 550, this)">Add to Cart</button>
+                </div>
+
+            </div>
+
+            <div class="cart-box">
+                <h2>🛒 Shopping Cart</h2>
+
+                <div id="cartItems">
+                    <p>Your cart is empty.</p>
+                </div>
+
+                <h3>Total: <span id="cartTotal">0</span> EGP</h3>
+
+                <button type="button" class="checkout-btn" onclick="checkout()">
+                    Place Order
+                </button>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <h3>Dental Smart Finder</h3>
+        <p>Connecting Dental Students, One Tool at a Time.</p>
+        <p>Galala University</p>
+        <p class="copyright">© 2026 Dental Smart Finder. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

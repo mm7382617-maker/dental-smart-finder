@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rent Equipment | Dental Smart Finder</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+    <style>
+        .rent-page {
+            padding: 65px 7%;
+            background: #F4F8F8;
+            min-height: 80vh;
+        }
+
+        .rent-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .rent-heading span {
+            color: #16B8AD;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .rent-heading h2 {
+            color: #10243A;
+            font-size: 34px;
+            margin: 10px 0;
+        }
+
+        .rent-heading p {
+            color: #68777D;
+        }
+
+        .rent-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            max-width: 1100px;
+            margin: auto;
+            align-items: start;
+        }
+
+        .rent-equipment {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .rent-item {
+            background: white;
+            border-radius: 13px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(16, 36, 58, .07);
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: .3s;
+        }
+
+        .rent-item.selected {
+            border-color: #16B8AD;
+        }
+
+        .rent-item img {
+            width: 100%;
+            height: 135px;
+            object-fit: contain;
+            padding: 10px;
+            background: white;
+        }
+
+        .rent-item-info {
+            padding: 12px;
+        }
+
+        .rent-item h3 {
+            color: #10243A;
+            font-size: 15px;
+        }
+
+        .rent-item p {
+            color: #16B8AD;
+            font-weight: bold;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        .rent-form-box {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 7px 25px rgba(16, 36, 58, .08);
+        }
+
+        .rent-form-box h3 {
+            color: #10243A;
+            font-size: 23px;
+            margin-bottom: 22px;
+        }
+
+        .rent-form-box label {
+            display: block;
+            color: #10243A;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 17px 0 8px;
+        }
+
+        .rent-form-box select,
+        .rent-form-box input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #DCE5E5;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            background: #FAFCFC;
+        }
+
+        .rent-form-box select:focus,
+        .rent-form-box input:focus {
+            border-color: #16B8AD;
+        }
+
+        .rent-summary {
+            margin-top: 25px;
+            padding: 20px;
+            background: #EAF4F3;
+            border-radius: 10px;
+        }
+
+        .rent-summary p {
+            color: #68777D;
+            margin-bottom: 8px;
+        }
+
+        .rent-summary h2 {
+            color: #16B8AD;
+            font-size: 28px;
+        }
+
+        .rent-submit {
+            width: 100%;
+            margin-top: 22px;
+            padding: 14px;
+            background: #16B8AD;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .rent-submit:hover {
+            background: #129C93;
+        }
+
+        @media (max-width: 800px) {
+            .rent-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .rent-equipment {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .rent-form-box {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <a href="index.html" class="brand">Dental Smart Finder</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="register.html">Register</a>
+            <a href="buy.html">Buy Products</a>
+            <a href="rent.html" class="active">Rent Equipment</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="rent-page">
+
+            <div class="rent-heading">
+                <span>FLEXIBLE RENTAL</span>
+                <h2>Rent Dental Equipment</h2>
+                <p>Get access to the equipment you need without buying it.</p>
+            </div>
+
+            <div class="rent-layout">
+
+                <div class="rent-equipment">
+
+                    <div class="rent-item selected"
+                         onclick="selectEquipment('LED Curing Unit', 80, this)">
+                        <img src="https://www.qudent.co.uk/cdn/shop/files/Woodpecker_LED-E_Curing_Light_1.webp?v=1747036592"
+                             alt="LED Curing Unit">
+                        <div class="rent-item-info">
+                            <h3>LED Curing Unit</h3>
+                            <p>80 EGP / Day</p>
+                        </div>
+                    </div>
+
+                    <div class="rent-item"
+                         onclick="selectEquipment('Dental Handpiece', 60, this)">
+                        <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=500&q=80"
+                             alt="Dental Handpiece">
+                        <div class="rent-item-info">
+                            <h3>Dental Handpiece</h3>
+                            <p>60 EGP / Day</p>
+                        </div>
+                    </div>
+
+                    <div class="rent-item"
+                         onclick="selectEquipment('Dental Scaler', 100, this)">
+                        <img src="https://medimentinstruments.com/cdn/shop/files/S-670-4.jpg?v=1745832003&width=1445"
+                             alt="Dental Scaler">
+                        <div class="rent-item-info">
+                            <h3>Dental Scaler</h3>
+                            <p>100 EGP / Day</p>
+                        </div>
+                    </div>
+
+                    <div class="rent-item"
+                         onclick="selectEquipment('Dental Articulator', 120, this)">
+                        <img src="https://udscanada.com/cdn/shop/products/asa-dental-5050-plus-1_1800x1800.png?v=1659472478"
+                             alt="Dental Articulator">
+                        <div class="rent-item-info">
+                            <h3>Dental Articulator</h3>
+                            <p>120 EGP / Day</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="rent-form-box">
+
+                    <h3>Rental Details</h3>
+
+                    <form id="rentForm">
+
+                        <label for="equipment">Selected Equipment</label>
+                        <select id="equipment" required>
+                            <option value="80" data-name="LED Curing Unit">LED Curing Unit - 80 EGP / Day</option>
+                            <option value="60" data-name="Dental Handpiece">Dental Handpiece - 60 EGP / Day</option>
+                            <option value="100" data-name="Dental Scaler">Dental Scaler - 100 EGP / Day</option>
+                            <option value="120" data-name="Dental Articulator">Dental Articulator - 120 EGP / Day</option>
+                        </select>
+
+                        <label for="rentalDate">Rental Start Date</label>
+                        <input type="date" id="rentalDate" required>
+
+                        <label for="days">Rental Duration (Days)</label>
+                        <input type="number" id="days" min="1" value="1" required>
+
+                        <div class="rent-summary">
+                            <p id="rentDescription">LED Curing Unit × 1 Day</p>
+                            <h2 id="rentTotal">80 EGP</h2>
+                        </div>
+
+                        <button type="submit" class="rent-submit">
+                            Confirm Rental Request
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <h3>Dental Smart Finder</h3>
+        <p>Connecting Dental Students, One Tool at a Time.</p>
+        <p>Galala University</p>
+        <p class="copyright">© 2026 Dental Smart Finder. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
